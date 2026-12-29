@@ -184,3 +184,36 @@ button:hover{
     position: relative;
     padding : 20px;
 }
+
+#about_button {
+    background-color: none;
+}
+
+
+/* Body part */
+
+#mainPhoto{
+    height: 20%;
+    width: 20%;
+
+    
+    border : 5px solid #DA55AD;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#main_body{
+    padding : 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#intro{
+    margin-left: 50px;
+    padding : 10px;
+}
+
+#photo{
+    margin: 0;
+}

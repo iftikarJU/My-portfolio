@@ -16,8 +16,11 @@ let about_button = document.getElementById("About_button");
 let about_container = document.getElementById("about");
 
 
+let timer;
 
-about_button.addEventListener("mouseenter", function(){
+function showAbout(){
+
+    clearTimeout(timer);
     
 
     let rect = about_button.getBoundingClientRect();
@@ -26,30 +29,21 @@ about_button.addEventListener("mouseenter", function(){
     about_container.style.top = rect.bottom + "px";
 
     about_container.style.display = "flex";
+    about_button.style.backgroundColor = "rgba(0, 0, 0, 0.3)"; 
 
 
-});
+}
 
-about_button.addEventListener("mouseleave", function() {
-    setTimeout(function() {
-        
-    }, 300);
+function hideAbout(){
+    timer = setTimeout(function() {
+        about_button.style.backgroundColor = "transparent";
+        about_container.style.display = "none";
+    }, 300); 
+}
 
-    about_container.style.display = "none";
-});
-about_container.addEventListener("mouseenter", function(){
-    
+about_button.addEventListener("mouseenter", showAbout);
 
-    let rect = about_button.getBoundingClientRect();
+about_button.addEventListener("mouseleave",hideAbout);
+about_container.addEventListener("mouseenter", showAbout);
 
-    about_container.style.left = rect.left - 500 + "px";
-    about_container.style.top = rect.bottom + "px";
-
-    about_container.style.display = "flex";
-
-
-});
-
-about_container.addEventListener("mouseleave", function(){
-    about_container.style.display = "none";
-});
+about_container.addEventListener("mouseleave",hideAbout);
